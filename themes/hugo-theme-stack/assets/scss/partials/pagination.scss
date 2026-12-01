@@ -1,7 +1,14 @@
 .pagination {
+    --pagination-indicator: #ad4c32;
+
     display: flex;
-    @include card-style;
-    overflow: hidden;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+
+    :root[data-scheme="dark"] & {
+        --pagination-indicator: #f29b7e;
+    }
 
     .hide-on-mobile,
     .pagination-link {
@@ -13,7 +20,8 @@
     }
 
     .page-link {
-        padding: var(--spacing-sm) 0;
+        position: relative;
+        padding: 0;
         margin: 0;
         border: 0;
         background: none;
@@ -22,37 +30,49 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        flex: 1 1 auto;
-        min-width: 36px;
+        flex: 0 1 auto;
+        inline-size: 44px;
+        min-inline-size: 0;
+        min-block-size: 44px;
         color: var(--card-text-color-secondary);
         text-decoration: none;
 
         @include respond(md) {
-            min-width: 48px;
-            padding: var(--spacing-md) 0;
+            inline-size: 52px;
         }
 
         &:first-child,
         &:last-child {
-            flex: 0 0 var(--spacing-3xl);
-            padding: var(--spacing-sm);
-
-            @include respond(md) {
-                flex: 0 0 48px;
-                padding: var(--spacing-md);
-            }
+            inline-size: 36px;
+            color: var(--card-text-color-main);
         }
 
         &:hover:not(.current):not(.disabled) {
-            background-color: var(--card-background-selected);
-            opacity: 0.8;
+            color: var(--pagination-indicator);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pagination-indicator);
+            outline-offset: -3px;
         }
 
         &.current {
-            background-color: var(--card-background-selected);
             color: var(--card-text-color-main);
             font-weight: bold;
             cursor: default;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset-block-end: 0;
+                inset-inline: 0;
+                inline-size: 70%;
+                max-inline-size: 28px;
+                block-size: 3px;
+                margin-inline: auto;
+                background-color: var(--pagination-indicator);
+                pointer-events: none;
+            }
         }
 
         &.disabled {

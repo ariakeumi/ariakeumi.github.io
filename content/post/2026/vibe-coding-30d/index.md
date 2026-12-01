@@ -1,7 +1,7 @@
 ---
 title: "Vibe Coding 30d"
 description: ""
-date: 2026-11-30T00:00:00+08:00
+date: 2026-11-30
 draft: false
 categories: ["it"]
 tags: ["AI"]
