@@ -1,19 +1,31 @@
 {{- with .Site.Params.comments.cwd -}}
-<div id="Comments"></div>
+<div id="Comments" data-cwd-api="{{ .apiBaseUrl }}" data-cwd-site="{{ .siteId }}" data-cwd-slug="{{ $.RelPermalink }}"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/cwd-widget@0.2.2/dist/cwd.js"></script>
-<script type="module">
-    const currentTheme = () => document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light';
-    const comments = new window.CWDComments({
-        el: '#Comments',
-        apiBaseUrl: {{ .apiBaseUrl }},
-        postSlug: {{ $.RelPermalink }},
-        theme: currentTheme(),
-    });
+<script src="https://cdn.jsdelivr.net/npm/cwd-widget@0.2.2/dist/cwd.js"
+    integrity="sha384-CCcG1Hs7n3729kSPZ902fzRWf2kCkUwAZpIwH1aa6JlB2YyU3MHpZR6Z16x3Fooc"
+    crossorigin="anonymous"></script>
+<script>
+    (() => {
+        const container = document.getElementById('Comments');
+        if (!container) return;
+        if (!window.CWDComments) {
+            container.textContent = '评论加载失败，请刷新后重试。';
+            return;
+        }
 
-    comments.mount();
-    window.addEventListener('onColorSchemeChange', () => {
-        comments.updateConfig({ theme: currentTheme() });
-    });
+        const getTheme = () => document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light';
+        const comments = new window.CWDComments({
+            el: container,
+            apiBaseUrl: container.dataset.cwdApi,
+            postSlug: container.dataset.cwdSlug,
+            siteId: container.dataset.cwdSite,
+            theme: getTheme(),
+        });
+
+        comments.mount();
+        window.addEventListener('onColorSchemeChange', () => {
+            comments.updateConfig({ theme: getTheme() });
+        });
+    })();
 </script>
 {{- end -}}
