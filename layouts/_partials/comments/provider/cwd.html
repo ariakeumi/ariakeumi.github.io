@@ -1,0 +1,19 @@
+{{- with .Site.Params.comments.cwd -}}
+<div id="Comments"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/cwd-widget@0.2.2/dist/cwd.js"></script>
+<script type="module">
+    const currentTheme = () => document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light';
+    const comments = new window.CWDComments({
+        el: '#Comments',
+        apiBaseUrl: {{ .apiBaseUrl }},
+        postSlug: {{ $.RelPermalink }},
+        theme: currentTheme(),
+    });
+
+    comments.mount();
+    window.addEventListener('onColorSchemeChange', () => {
+        comments.updateConfig({ theme: currentTheme() });
+    });
+</script>
+{{- end -}}

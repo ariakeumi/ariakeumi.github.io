@@ -66,10 +66,13 @@ params:
   comments:
     enabled: true
     provider: artalk
-
     artalk:
       serverUrl: https://artalk.baka.li
       site: 笨蛋屋
+
+    # provider: cwd
+    # cwd:
+    #   apiBaseUrl: https://cwd.baka.li
 
   widgets:
     homepage:
