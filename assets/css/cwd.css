@@ -2,6 +2,14 @@
     display: none;
 }
 
+.cwd-comment-form .cwd-emotion-picker-container:empty {
+    display: none;
+}
+
+.cwd-comment-form .cwd-form-actions {
+    margin-top: 12px;
+}
+
 .cwd-comment-item .cwd-comment-time {
     font-size: 14px;
 }
