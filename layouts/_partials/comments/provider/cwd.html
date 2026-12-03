@@ -1,6 +1,11 @@
 {{- with .Site.Params.comments.cwd -}}
 <div id="Comments" data-cwd-api="{{ .apiBaseUrl }}" data-cwd-site="{{ .siteId }}" data-cwd-slug="{{ $.RelPermalink }}"></div>
 
+<style>
+    #Comments .cwd-form-title { display: none; }
+    #Comments .cwd-comment-time { font-size: 14px; }
+</style>
+
 <script src="https://cdn.jsdelivr.net/npm/cwd-widget@0.2.2/dist/cwd.js"
     integrity="sha384-CCcG1Hs7n3729kSPZ902fzRWf2kCkUwAZpIwH1aa6JlB2YyU3MHpZR6Z16x3Fooc"
     crossorigin="anonymous"></script>
