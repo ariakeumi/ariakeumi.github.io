@@ -36,7 +36,7 @@ OpenAI 的 Tibo 的 X 上开启了 28 天的活动，声称每天至少推出一
 
 基于 [manyougz/velotype](https://github.com/manyougz/velotype) 开发，Rust + GPUI，原版没怎么为 macOS 优化，UI 很丑，BUG 也较多。
 
-直接照抄了 Typora 的 UI 和功能，基本还原 Typora 的使用体验。
+直接照抄了 Typora 的 UI 和功能，基本还原 Typora 的使用体验，性能比 Typora 更好。
 
 目前处在边用边修 BUG 的状态。
 
