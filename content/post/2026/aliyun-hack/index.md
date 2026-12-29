@@ -38,7 +38,7 @@ url: /aliyun-hack/
 
 95.134.245.29 便是攻击者用的跳板服务器 IP，这台机器已经是别人的形状了！
 
-```
+```text {linenos=false, class="ssh-log"}
 Dec 29 22:03:27 aliyun-hk sshd-session[984]: Accepted publickey for root from 95.134.245.29 port 58080 ssh2: ED25519 SHA256:pU+lMHPKROgIFXy24Yjr62D0Gttn4auCdfqGZb+7GZY
 Dec 29 22:04:06 aliyun-hk sshd-session[1058]: Accepted publickey for root from 95.134.245.29 port 50726 ssh2: ED25519 SHA256:pU+lMHPKROgIFXy24Yjr62D0Gttn4auCdfqGZb+7GZY
 Dec 29 22:05:18 aliyun-hk sshd-session[1286]: Accepted publickey for root from 95.134.245.29 port 50922 ssh2: ED25519 SHA256:pU+lMHPKROgIFXy24Yjr62D0Gttn4auCdfqGZb+7GZY
